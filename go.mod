@@ -2,7 +2,7 @@ module github.com/ermos/sumigo
 
 go 1.26.9
 
-toolchain go1.26.11
+toolchain go1.26.12
 
 require (
 	github.com/coreos/go-oidc/v3 v3.21.0
