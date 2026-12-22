@@ -16,7 +16,10 @@ COPY . .
 COPY --from=ui /web/dist ./web/dist
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags="-s -w -X main.version=$VERSION" -o /sumigo ./cmd/sumigo
 
-FROM alpine:3.20
+FROM alpine:3.23
+
+# Apply security updates newer than the base image
+RUN apk upgrade --no-cache
 RUN apk add --no-cache ca-certificates && adduser -D -u 10001 app && mkdir /data && chown app /data
 USER app
 COPY --from=build /sumigo /usr/local/bin/sumigo
